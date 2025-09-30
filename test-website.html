@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCloud ERP - Test Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .test-item { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .test-pass { background: #d1fae5; color: #065f46; }
+        .test-fail { background: #fee2e2; color: #991b1b; }
+        .test-pending { background: #fef3c7; color: #92400e; }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8 text-center">🧪 EduCloud ERP - Website Test</h1>
+        
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">🔘 Button Functionality Test</h2>
+            <div id="buttonTests"></div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">🌐 Page Navigation Test</h2>
+            <div id="navigationTests"></div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">🔐 Authentication Test</h2>
+            <div id="authTests"></div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">📱 Responsive Design Test</h2>
+            <div id="responsiveTests"></div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold mb-4">🎯 Overall Status</h2>
+            <div id="overallStatus"></div>
+        </div>
+    </div>
+
+    <script>
+        // Test results
+        let testResults = {
+            buttons: [],
+            navigation: [],
+            auth: [],
+            responsive: [],
+            overall: 'pending'
+        };
+
+        // Test button functionality
+        function testButtons() {
+            const tests = [
+                { name: 'Get Started Button', test: () => checkElement('[data-action="login"]') },
+                { name: 'View Demo Button', test: () => checkElement('[data-action="show-demo"]') },
+                { name: 'Navigation Login', test: () => checkElement('button[data-action="login"]') },
+                { name: 'Main.js Loaded', test: () => typeof showNotification === 'function' },
+                { name: 'Mock API Loaded', test: () => typeof window.mockAPI === 'object' }
+            ];
+
+            tests.forEach(test => {
+                try {
+                    const result = test.test();
+                    testResults.buttons.push({
+                        name: test.name,
+                        status: result ? 'pass' : 'fail',
+                        message: result ? 'Working' : 'Not found/working'
+                    });
+                } catch (error) {
+                    testResults.buttons.push({
+                        name: test.name,
+                        status: 'fail',
+                        message: error.message
+                    });
+                }
+            });
+
+            displayResults('buttonTests', testResults.buttons);
+        }
+
+        // Test page navigation
+        function testNavigation() {
+            const pages = [
+                { name: 'Home Page', url: '/index.html' },
+                { name: 'Login Page', url: '/login.html' },
+                { name: 'Dashboard', url: '/dashboard.html' },
+                { name: 'Admission', url: '/admission.html' },
+                { name: 'Fees', url: '/fees.html' },
+                { name: 'Hostel', url: '/hostel.html' },
+                { name: 'Library', url: '/library.html' },
+                { name: 'Admin', url: '/admin.html' }
+            ];
+
+            pages.forEach(page => {
+                fetch(page.url)
+                    .then(response => {
+                        testResults.navigation.push({
+                            name: page.name,
+                            status: response.ok ? 'pass' : 'fail',
+                            message: response.ok ? 'Accessible' : `Status: ${response.status}`
+                        });
+                        displayResults('navigationTests', testResults.navigation);
+                    })
+                    .catch(error => {
+                        testResults.navigation.push({
+                            name: page.name,
+                            status: 'fail',
+                            message: error.message
+                        });
+                        displayResults('navigationTests', testResults.navigation);
+                    });
+            });
+        }
+
+        // Test authentication
+        function testAuth() {
+            if (window.mockAPI) {
+                const authTests = [
+                    {
+                        name: 'Student Login',
+                        test: () => window.mockAPI.login({ username: 'student123', password: 'password', role: 'student' })
+                    },
+                    {
+                        name: 'Staff Login',
+                        test: () => window.mockAPI.login({ username: 'staff123', password: 'password', role: 'staff' })
+                    },
+                    {
+                        name: 'Admin Login',
+                        test: () => window.mockAPI.login({ username: 'admin123', password: 'password', role: 'admin' })
+                    }
+                ];
+
+                authTests.forEach(async (test) => {
+                    try {
+                        const result = await test.test();
+                        testResults.auth.push({
+                            name: test.name,
+                            status: result.token ? 'pass' : 'fail',
+                            message: result.token ? 'Login successful' : 'No token received'
+                        });
+                        displayResults('authTests', testResults.auth);
+                    } catch (error) {
+                        testResults.auth.push({
+                            name: test.name,
+                            status: 'fail',
+                            message: error.message
+                        });
+                        displayResults('authTests', testResults.auth);
+                    }
+                });
+            } else {
+                testResults.auth.push({
+                    name: 'Mock API',
+                    status: 'fail',
+                    message: 'Mock API not loaded'
+                });
+                displayResults('authTests', testResults.auth);
+            }
+        }
+
+        // Test responsive design
+        function testResponsive() {
+            const tests = [
+                { name: 'Tailwind CSS', test: () => checkCSS('tailwindcss') },
+                { name: 'Font Awesome', test: () => checkCSS('font-awesome') },
+                { name: 'Custom Styles', test: () => checkElement('link[href*="styles.css"]') },
+                { name: 'Viewport Meta', test: () => checkElement('meta[name="viewport"]') },
+                { name: 'Mobile Responsive Classes', test: () => document.body.innerHTML.includes('md:') }
+            ];
+
+            tests.forEach(test => {
+                try {
+                    const result = test.test();
+                    testResults.responsive.push({
+                        name: test.name,
+                        status: result ? 'pass' : 'fail',
+                        message: result ? 'Working' : 'Not found'
+                    });
+                } catch (error) {
+                    testResults.responsive.push({
+                        name: test.name,
+                        status: 'fail',
+                        message: error.message
+                    });
+                }
+            });
+
+            displayResults('responsiveTests', testResults.responsive);
+        }
+
+        // Helper functions
+        function checkElement(selector) {
+            return document.querySelector(selector) !== null;
+        }
+
+        function checkCSS(name) {
+            const links = document.querySelectorAll('link[rel="stylesheet"]');
+            return Array.from(links).some(link => link.href.includes(name));
+        }
+
+        function displayResults(containerId, results) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = results.map(result => `
+                <div class="test-item test-${result.status}">
+                    <i class="fas ${result.status === 'pass' ? 'fa-check' : result.status === 'fail' ? 'fa-times' : 'fa-clock'} mr-2"></i>
+                    <strong>${result.name}:</strong> ${result.message}
+                </div>
+            `).join('');
+
+            updateOverallStatus();
+        }
+
+        function updateOverallStatus() {
+            const allResults = [
+                ...testResults.buttons,
+                ...testResults.navigation,
+                ...testResults.auth,
+                ...testResults.responsive
+            ];
+
+            const totalTests = allResults.length;
+            const passedTests = allResults.filter(r => r.status === 'pass').length;
+            const failedTests = allResults.filter(r => r.status === 'fail').length;
+
+            let status = 'pending';
+            let message = 'Testing in progress...';
+            let color = 'test-pending';
+
+            if (totalTests > 0) {
+                const successRate = (passedTests / totalTests) * 100;
+                
+                if (successRate >= 90) {
+                    status = 'excellent';
+                    message = `🎉 Excellent! ${passedTests}/${totalTests} tests passed (${successRate.toFixed(1)}%)`;
+                    color = 'test-pass';
+                } else if (successRate >= 70) {
+                    status = 'good';
+                    message = `✅ Good! ${passedTests}/${totalTests} tests passed (${successRate.toFixed(1)}%)`;
+                    color = 'test-pass';
+                } else {
+                    status = 'needs-work';
+                    message = `⚠️ Needs work: ${passedTests}/${totalTests} tests passed (${successRate.toFixed(1)}%)`;
+                    color = 'test-fail';
+                }
+            }
+
+            document.getElementById('overallStatus').innerHTML = `
+                <div class="test-item ${color}">
+                    <h3 class="text-lg font-semibold">${message}</h3>
+                    ${totalTests > 0 ? `
+                        <p class="mt-2">
+                            <strong>Passed:</strong> ${passedTests} | 
+                            <strong>Failed:</strong> ${failedTests} | 
+                            <strong>Total:</strong> ${totalTests}
+                        </p>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Run all tests
+        function runAllTests() {
+            console.log('🧪 Running EduCloud ERP tests...');
+            
+            testButtons();
+            testNavigation();
+            testAuth();
+            testResponsive();
+            
+            setTimeout(() => {
+                console.log('✅ All tests completed!');
+            }, 2000);
+        }
+
+        // Load required scripts and run tests
+        function loadScriptsAndTest() {
+            const scripts = [
+                '/public/js/mock-api.js',
+                '/public/js/main.js'
+            ];
+
+            let loadedScripts = 0;
+            
+            scripts.forEach(src => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = () => {
+                    loadedScripts++;
+                    if (loadedScripts === scripts.length) {
+                        setTimeout(runAllTests, 500);
+                    }
+                };
+                script.onerror = () => {
+                    console.warn(`Failed to load: ${src}`);
+                    loadedScripts++;
+                    if (loadedScripts === scripts.length) {
+                        setTimeout(runAllTests, 500);
+                    }
+                };
+                document.head.appendChild(script);
+            });
+        }
+
+        // Initialize tests
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 EduCloud ERP Test Page Loaded');
+            updateOverallStatus();
+            loadScriptsAndTest();
+        });
+    </script>
+</body>
+</html>

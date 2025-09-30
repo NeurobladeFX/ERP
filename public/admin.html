@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EduCloud ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-primary">EduCloud ERP - Admin</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="adminInfo" class="text-gray-700"></span>
+                    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2">Admin Dashboard</h2>
+            <p class="text-gray-600">Comprehensive system overview and management</p>
+        </div>
+
+        <!-- System Statistics -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition duration-300">
+                <div class="flex items-center">
+                    <div class="bg-blue-100 p-3 rounded-full">
+                        <i class="fas fa-users text-blue-600 text-2xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Total Students</h3>
+                        <p id="totalStudents" class="text-3xl font-bold text-blue-600">0</p>
+                        <p class="text-sm text-gray-500">Active students</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition duration-300">
+                <div class="flex items-center">
+                    <div class="bg-green-100 p-3 rounded-full">
+                        <i class="fas fa-user-graduate text-green-600 text-2xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Admissions</h3>
+                        <p id="pendingAdmissions" class="text-3xl font-bold text-green-600">0</p>
+                        <p class="text-sm text-gray-500">Pending review</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition duration-300">
+                <div class="flex items-center">
+                    <div class="bg-yellow-100 p-3 rounded-full">
+                        <i class="fas fa-rupee-sign text-yellow-600 text-2xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Fee Collection</h3>
+                        <p id="totalCollection" class="text-3xl font-bold text-yellow-600">₹0</p>
+                        <p class="text-sm text-gray-500">This semester</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition duration-300">
+                <div class="flex items-center">
+                    <div class="bg-purple-100 p-3 rounded-full">
+                        <i class="fas fa-bed text-purple-600 text-2xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-semibold text-gray-700">Hostel Occupancy</h3>
+                        <p id="hostelOccupancy" class="text-3xl font-bold text-purple-600">0%</p>
+                        <p class="text-sm text-gray-500">Rooms occupied</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition duration-300">
+                <div class="text-center">
+                    <div class="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user-graduate text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Manage Admissions</h3>
+                    <p class="text-gray-600 text-sm mb-4">Review and process applications</p>
+                    <button onclick="showAdmissions()" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">
+                        View Applications
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition duration-300">
+                <div class="text-center">
+                    <div class="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-users text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Student Management</h3>
+                    <p class="text-gray-600 text-sm mb-4">View and manage student records</p>
+                    <button onclick="showStudents()" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600">
+                        View Students
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition duration-300">
+                <div class="text-center">
+                    <div class="bg-yellow-100 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Generate Reports</h3>
+                    <p class="text-gray-600 text-sm mb-4">Financial and academic reports</p>
+                    <button onclick="showReports()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600">
+                        Generate Reports
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition duration-300">
+                <div class="text-center">
+                    <div class="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-cog text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">System Settings</h3>
+                    <p class="text-gray-600 text-sm mb-4">Configure system parameters</p>
+                    <button onclick="showSettings()" class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600">
+                        Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Recent Activities -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-6 border-b">
+                        <h3 class="text-xl font-semibold">Recent Activities</h3>
+                    </div>
+                    <div class="p-6">
+                        <div id="recentActivities" class="space-y-4">
+                            <!-- Recent activities will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - System Alerts -->
+            <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-6 border-b">
+                        <h3 class="text-xl font-semibold">System Alerts</h3>
+                    </div>
+                    <div class="p-6">
+                        <div id="systemAlerts" class="space-y-3">
+                            <!-- System alerts will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-6 border-b">
+                        <h3 class="text-xl font-semibold">Quick Stats</h3>
+                    </div>
+                    <div class="p-6">
+                        <div id="quickStats" class="space-y-3">
+                            <!-- Quick stats will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Tables Modal -->
+        <div id="dataModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white rounded-2xl max-w-6xl w-full mx-4 max-h-screen overflow-y-auto">
+                <div class="p-6 border-b flex justify-between items-center">
+                    <h3 id="modalTitle" class="text-2xl font-bold">Data View</h3>
+                    <button onclick="closeDataModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div id="modalContent">
+                        <!-- Modal content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/mock-api.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

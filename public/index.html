@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCloud ERP - Modern College Management System</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary">EduCloud ERP</h1>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button data-action="login"
+                        class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition duration-300">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl font-bold mb-6">Modern College ERP System</h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">
+                Streamline your college operations with our cloud-based ERP system.
+                Built on Google Workspace tools for maximum efficiency and cost-effectiveness.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button data-action="login"
+                    class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+                    Get Started
+                </button>
+                <button data-action="show-demo"
+                    class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition duration-300">
+                    View Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Complete ERP Solution</h2>
+                <p class="text-xl text-gray-600">Everything you need to manage your college efficiently</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Admission Management -->
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Online Admission</h3>
+                    <p class="text-gray-600 mb-4">Digital admission forms with automated processing and document
+                        verification.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <span class="tooltip-trigger cursor-pointer"
+                            data-tooltip="Uses Google Forms for data collection and Google Sheets for storage">How it
+                            works</span>
+                    </div>
+                </div>
+
+                <!-- Fee Management -->
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Fee Payment Portal</h3>
+                    <p class="text-gray-600 mb-4">Secure online payments with automatic receipt generation and tracking.
+                    </p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <span class="tooltip-trigger cursor-pointer"
+                            data-tooltip="Integrates with payment gateways and auto-generates receipts via Google Apps Script">How
+                            it works</span>
+                    </div>
+                </div>
+
+                <!-- Hostel Management -->
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Hostel Allocation</h3>
+                    <p class="text-gray-600 mb-4">Smart room allocation system with real-time availability tracking.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <span class="tooltip-trigger cursor-pointer"
+                            data-tooltip="Real-time room status updates using Google Sheets with automated allocation logic">How
+                            it works</span>
+                    </div>
+                </div>
+
+                <!-- Library Management -->
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Library System</h3>
+                    <p class="text-gray-600 mb-4">Digital library with book tracking, issue/return management.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <span class="tooltip-trigger cursor-pointer"
+                            data-tooltip="Book catalog and transaction logs maintained in Google Sheets with barcode scanning support">How
+                            it works</span>
+                    </div>
+                </div>
+
+                <!-- Admin Dashboard -->
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-chart-dashboard"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Admin Dashboard</h3>
+                    <p class="text-gray-600 mb-4">Real-time analytics and comprehensive reporting for administrators.
+                    </p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <span class="tooltip-trigger cursor-pointer"
+                            data-tooltip="Live dashboards powered by Google Data Studio with automated data refresh">How
+                            it works</span>
+                    </div>
+                </div>
+
+                <!-- Security & Backup -->
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Data Security</h3>
+                    <p class="text-gray-600 mb-4">Enterprise-grade security with automated backups and role-based
+                        access.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <span class="tooltip-trigger cursor-pointer"
+                            data-tooltip="Google Workspace security with automated daily backups and audit trails">How
+                            it works</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role-based Access Preview -->
+    <section class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Role-Based Access Control</h2>
+                <p class="text-xl text-gray-600">Different interfaces for different users</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Student View -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="text-center mb-4">
+                        <div class="text-blue-500 text-3xl mb-2">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Student Portal</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>View fees and payments</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Check hostel allocation</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Library book history</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Download receipts</li>
+                    </ul>
+                </div>
+
+                <!-- Staff View -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="text-center mb-4">
+                        <div class="text-green-500 text-3xl mb-2">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Staff Portal</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Manage student records</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Process admissions</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Update room allocations</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Library transactions</li>
+                    </ul>
+                </div>
+
+                <!-- Admin View -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="text-center mb-4">
+                        <div class="text-red-500 text-3xl mb-2">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Admin Portal</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Full system access</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Analytics dashboard</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>User management</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>System configuration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">EduCloud ERP</h3>
+                    <p class="text-gray-400">Modern college management system built on cloud technologies.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Features</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Online Admission</li>
+                        <li>Fee Management</li>
+                        <li>Hostel Allocation</li>
+                        <li>Library System</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Security</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Data Encryption</li>
+                        <li>Automated Backups</li>
+                        <li>Role-based Access</li>
+                        <li>Audit Trails</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>24/7 Help Desk</li>
+                        <li>Training Materials</li>
+                        <li>System Updates</li>
+                        <li>Data Migration</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 EduCloud ERP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="fixed bg-gray-900 text-white p-3 rounded-lg shadow-lg z-50 hidden max-w-xs text-sm"></div>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/mock-api.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>
