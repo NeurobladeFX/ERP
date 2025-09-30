@@ -1,0 +1,8 @@
+/login /login.html 200
+/dashboard /dashboard.html 200
+/admission /admission.html 200
+/fees /fees.html 200
+/hostel /hostel.html 200
+/library /library.html 200
+/admin /admin.html 200
+/* /index.html 200
